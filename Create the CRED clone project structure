@@ -1,0 +1,1 @@
+mkdir -p /home/claude/cred-clone/src/{components,sections,assets,hooks,utils,styles}

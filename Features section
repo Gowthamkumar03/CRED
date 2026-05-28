@@ -1,0 +1,169 @@
+import { useState } from 'react'
+import { motion } from 'framer-motion'
+import { useScrollReveal } from '../hooks/useScrollReveal'
+import SectionLabel from '../components/SectionLabel'
+
+const features = [
+  { icon: '💳', title: 'Credit Card Bills', desc: 'Pay all your credit card bills in one place. Never miss a due date. Set reminders and autopay for peace of mind.', tag: 'Pay & Earn' },
+  { icon: '🪙', title: 'CRED Coins', desc: 'Earn exclusive CRED coins on every payment. Redeem for cashback, travel vouchers, and premium brand offers.', tag: 'Earn Rewards' },
+  { icon: '📈', title: 'Credit Score', desc: 'Track your credit score in real-time. Get personalized insights to improve your score and financial health.', tag: 'Monitor Now' },
+  { icon: '⚡', title: 'UPI Payments', desc: 'Instant UPI transfers with zero fees. Send money to anyone, pay bills, split expenses — seamlessly.', tag: 'Pay Instantly' },
+  { icon: '🔍', title: 'Smart Statements', desc: 'AI-powered spending analysis. Visualize where your money goes with intelligent categorization and insights.', tag: 'Analyze Now' },
+  { icon: '🎁', title: 'Cashback Rewards', desc: 'Unlock exclusive cashback on everyday spends from India's most-loved brands. Only for CRED members.', tag: 'Unlock Offers' },
+]
+
+function FeatureCard({ icon, title, desc, tag }) {
+  const [mousePos, setMousePos] = useState({ x: 50, y: 50 })
+  const [hovered, setHovered] = useState(false)
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    setMousePos({
+      x: ((e.clientX - rect.left) / rect.width) * 100,
+      y: ((e.clientY - rect.top) / rect.height) * 100,
+    })
+  }
+
+  return (
+    <motion.div
+      className="feature-card"
+      onMouseMove={handleMouseMove}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.3 }}
+      style
+        background: '#0e0e0e',
+        border: `1px solid ${hovered ? '#7a5f3a' : '#1f1f1f'}`,
+        padding: '2.5rem',
+        position: 'relative',
+        overflow: 'hidden',
+        cursor: 'none',
+        transition: 'border-color 0.4s',
+      }}
+    >
+      {/* Radial glow follows mouse */}
+      <div
+        style
+          position: 'absolute',
+          inset: 0,
+          background: `radial-gradient(circle at ${mousePos.x}% ${mousePos.y}%, rgba(201,169,110,0.12), transparent 70%)`,
+          opacity: hovered ? 1 : 0,
+          transition: 'opacity 0.4s',
+          pointerEvents: 'none',
+        }}
+      />
+
+      {/* Bottom border glow */}
+      <div
+        style
+          position: 'absolute',
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: '1px',
+          background: 'linear-gradient(90deg, transparent, #c9a96e, transparent)',
+          transform: hovered ? 'scaleX(1)' : 'scaleX(0)',
+          transition: 'transform 0.4s',
+        }}
+      />
+
+      <div
+        style
+          width: '48px',
+          height: '48px',
+          background: 'rgba(201,169,110,0.08)',
+          border: '1px solid rgba(201,169,110,0.15)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          marginBottom: '1.5rem',
+          fontSize: '1.3rem',
+          position: 'relative',
+        }}
+      >
+        {icon}
+      </div>
+
+      <h3 style={{ fontFamily: 'Syne, sans-serif', fontSize: '1.05rem', fontWeight: 700, color: '#f5f0e8', marginBottom: '0.6rem' }}>
+        {title}
+      </h3>
+      <p style={{ fontSize: '0.85rem', color: '#6b6560', lineHeight: 1.7, fontWeight: 300 }}>{desc}</p>
+      <div
+        style
+          display: 'inline-block',
+          marginTop: '1.2rem',
+          fontSize: '0.7rem',
+          letterSpacing: '0.08em',
+          color: '#c9a96e',
+          textTransform: 'uppercase',
+          borderBottom: '1px solid #7a5f3a',
+          paddingBottom: '2px',
+        }}
+      >
+        {tag} →
+      </div>
+    </motion.div>
+  )
+}
+
+export default function Features() {
+  const ref = useScrollReveal()
+
+  return (
+    <section
+      id="features"
+      ref={ref}
+      style={{
+        borderTop: '1px solid #1f1f1f',
+        padding: '8rem 4rem',
+        maxWidth: '1400px',
+        margin: '0 auto',
+      }}
+    >
+      <div
+        style
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+          gap: '4rem',
+          alignItems: 'end',
+          marginBottom: '5rem',
+        }}
+      >
+        <div>
+          <SectionLabel>What We Offer</SectionLabel>
+          <h2
+            style={{
+              fontFamily: 'Syne, sans-serif',
+              fontSize: 'clamp(2rem, 4vw, 3.5rem)',
+              fontWeight: 800,
+              lineHeight: 1.1,
+              letterSpacing: '-0.02em',
+              color: '#f5f0e8',
+            }}
+          >
+            everything<br />
+            you <span style={{ color: '#6b6560' }}>need</span>
+          </h2>
+        </div>
+        <div>
+          <p style={{ color: '#6b6560', maxWidth: '520px', lineHeight: 1.8, fontWeight: 300, fontSize: '0.95rem' }}>
+            A complete financial wellness platform. From bill payments to credit monitoring — CRED has everything a creditworthy person deserves.
+          </p>
+        </div>
+      </div>
+
+      <div
+        style
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+          gap: '1.5rem',
+        }}
+      >
+        {features.map((f) => (
+          <FeatureCard key={f.title} {...f} />
+        ))}
+      </div>
+    </section>
+  )
+}

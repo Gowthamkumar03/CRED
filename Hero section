@@ -1,0 +1,264 @@
+import { useState } from 'react'
+import { motion } from 'framer-motion'
+import SectionLabel from '../components/SectionLabel'
+
+const floatVariants = {
+  animate: (i) => ({
+    y: [0, -12, 0],
+    transition: {
+      duration: 6,
+      repeat: Infinity,
+      delay: i * 2,
+      ease: 'easeInOut',
+    },
+  }),
+}
+
+function FloatingCard({ label, value, sub, delay = 0 }) {
+  return (
+    <motion.div
+      custom={delay}
+      variants={floatVariants}
+      animate="animate"
+      style
+        background: '#141414',
+        border: '1px solid #1f1f1f',
+        padding: '1.2rem 1.5rem',
+        minWidth: '240px',
+        position: 'relative',
+        overflow: 'hidden',
+      }}
+    >
+      <div
+        style
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          height: '1px',
+          background:
+            'linear-gradient(90deg, transparent, #c9a96e, transparent)',
+        }}
+      />
+
+      <div
+        style
+          fontSize: '0.7rem',
+          color: '#6b6560',
+          letterSpacing: '0.08em',
+          textTransform: 'uppercase',
+          marginBottom: '0.4rem',
+        }}
+      >
+        {label}
+      </div>
+
+      <div
+        style
+          fontFamily: 'Syne, sans-serif',
+          fontSize: '1.3rem',
+          fontWeight: 700,
+          color: '#f5f0e8',
+        }}
+      >
+        {value}
+      </div>
+
+      <div
+        style
+          fontSize: '0.75rem',
+          color: '#c9a96e',
+          marginTop: '0.2rem',
+        }}
+      >
+        {sub}
+      </div>
+    </motion.div>
+  )
+}
+
+const stagger = {
+  hidden: {},
+  show: {
+    transition: {
+      staggerChildren: 0.15,
+    },
+  },
+}
+
+const fadeUp = {
+  hidden: {
+    opacity: 0,
+    y: 30,
+  },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: 'easeOut',
+    },
+  },
+}
+
+export default function Hero() {
+  return (
+    <section
+      id="home"
+      style
+        minHeight: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        position: 'relative',
+        padding: '8rem 4rem',
+        overflow: 'hidden',
+      }}
+    >
+      {/* Background Glow */}
+      <div
+        style
+          position: 'absolute',
+          inset: 0,
+          background:
+            'radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,169,110,0.06) 0%, transparent 70%)',
+          pointerEvents: 'none',
+        }}
+      />
+
+      <div
+        style
+          maxWidth: '1400px',
+          margin: '0 auto',
+          width: '100%',
+          position: 'relative',
+          zIndex: 2,
+        }}
+      >
+        <motion.div variants={stagger} initial="hidden" animate="show">
+          <motion.div variants={fadeUp}>
+            <SectionLabel>Members Only Platform</SectionLabel>
+          </motion.div>
+
+          <motion.h1
+            variants={fadeUp}
+            style
+              fontFamily: 'Syne, sans-serif',
+              fontSize: 'clamp(3rem, 7vw, 7rem)',
+              fontWeight: 800,
+              lineHeight: 1,
+              letterSpacing: '-0.03em',
+              color: '#f5f0e8',
+              marginBottom: '1.5rem',
+            }}
+          >
+            rewards for
+            <br />
+            <span style color: '#c9a96e' }}>paying</span>
+            <br />
+            <span style color: '#6b6560' }}>credit card</span>
+            <br />
+            bills.
+          </motion.h1>
+
+          <motion.p
+            variants={fadeUp}
+            style
+              fontSize: '1rem',
+              color: '#6b6560',
+              maxWidth: '520px',
+              lineHeight: 1.8,
+              marginBottom: '3rem',
+            }}
+          >
+            Join the club of members who earn rewards and experience
+            the premium side of payments.
+          </motion.p>
+
+          <motion.div
+            variants={fadeUp}
+            style
+              display: 'flex',
+              gap: '1rem',
+              flexWrap: 'wrap',
+            }}
+          >
+            <PrimaryBtn>Download App</PrimaryBtn>
+            <GhostBtn>Explore Features</GhostBtn>
+          </motion.div>
+        </motion.div>
+      </div>
+
+      {/* Floating Cards */}
+      <div
+        style
+          position: 'absolute',
+          right: '6%',
+          top: '50%',
+          transform: 'translateY(-50%)',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '1rem',
+        }}
+      >
+        <FloatingCard
+          label="Cashback Earned"
+          value="₹ 2,840"
+          sub="↑ 12% this month"
+          delay={0}
+        />
+
+        <FloatingCard
+          label="CRED Coins"
+          value="14,200"
+          sub="Redeem Now →"
+          delay={1}
+        />
+
+        <FloatingCard
+          label="Credit Score"
+          value="798"
+          sub="Excellent ✦"
+          delay={2}
+        />
+      </div>
+    </section>
+  )
+}
+
+function PrimaryBtn({ children }) {
+  const [hovered, setHovered] = useState(false)
+
+  return (
+    <button
+      onMouseEnter={} => setHovered(true)}
+      onMouseLeave={()} => setHovered(false)
+      style={{
+        background: hovered ? '#e8c98a' : '#c9a96e',
+        color: '#080808',
+        padding: '0.9rem 1.8rem',
+        border: 'none',
+        cursor: 'pointer',
+        fontWeight: 700,
+        borderRadius: '8px',
+      }}
+    >
+      {children}
+    </button>
+  )
+}
+
+function GhostBtn({ children }) {
+  return (
+    <button
+      style
+        background: 'transparent',
+        color: '#f5f0e8',
+        padding: '0.9rem 1.8rem',
+        border: '1px solid #333',
+        cursor: 'pointer',
+        borderRadius: '8px',
+      }}
+    >
+      {children}
+    </button>

@@ -1,0 +1,63 @@
+import { useEffect, useRef } from 'react'
+
+export function useCursor() {
+  const cursorRef = useRef(null)
+  const ringRef = useRef(null)
+  const mx = useRef(0)
+  const my = useRef(0)
+  const rx = useRef(0)
+  const ry = useRef(0)
+  const rafId = useRef(null)
+
+  useEffect(() => {
+    const cursor = cursorRef.current
+    const ring = ringRef.current
+    if (!cursor || !ring) return
+
+    const onMove = (e) => {
+      mx.current = e.clientX
+      my.current = e.clientY
+      cursor.style.left = e.clientX + 'px'
+      cursor.style.top = e.clientY + 'px'
+    }
+
+    const animate = () => {
+      rx.current += (mx.current - rx.current) * 0.12
+      ry.current += (my.current - ry.current) * 0.12
+      ring.style.left = rx.current + 'px'
+      ring.style.top = ry.current + 'px'
+      rafId.current = requestAnimationFrame(animate)
+    }
+
+    document.addEventListener('mousemove', onMove)
+    rafId.current = requestAnimationFrame(animate)
+
+    const grow = () => {
+      cursor.style.width = '24px'
+      cursor.style.height = '24px'
+      ring.style.width = '60px'
+      ring.style.height = '60px'
+    }
+    const shrink = () => {
+      cursor.style.width = '12px'
+      cursor.style.height = '12px'
+      ring.style.width = '40px'
+      ring.style.height = '40px'
+    }
+
+    const interactives = document.querySelectorAll(
+      'button, a, .feature-card, .neo-card, .review-card, .sec-card, .store-btn'
+    )
+    interactives.forEach((el) => {
+      el.addEventListener('mouseenter', grow)
+      el.addEventListener('mouseleave', shrink)
+    })
+
+    return () => {
+      document.removeEventListener('mousemove', onMove)
+      cancelAnimationFrame(rafId.current)
+    }
+  }, [])
+
+  return { cursorRef, ringRef }
+}

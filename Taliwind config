@@ -1,0 +1,52 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  theme: {
+    extend: {
+      fontFamily: {
+        syne: ['Syne', 'sans-serif'],
+        dm: ['DM Sans', 'sans-serif'],
+      },
+      colors: {
+        gold: '#c9a96e',
+        'gold-2': '#e8c98a',
+        'gold-dim': '#7a5f3a',
+        bg: '#080808',
+        'bg-2': '#0e0e0e',
+        'bg-3': '#141414',
+        muted: '#6b6560',
+        'muted-2': '#4a4540',
+        cred: '#f5f0e8',
+      },
+      animation: {
+        float: 'float 6s ease-in-out infinite',
+        'float-delay': 'float 6s ease-in-out -2s infinite',
+        'float-delay2': 'float 6s ease-in-out -4s infinite',
+        marquee: 'marquee 20s linear infinite',
+        'spin-slow': 'spin 20s linear infinite',
+        'spin-slow-rev': 'spin 25s linear infinite reverse',
+        pulse2: 'pulse2 2s ease-in-out infinite',
+        'scroll-dot': 'scrollDot 1.5s ease infinite',
+      },
+      keyframes: {
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-12px)' },
+        },
+        marquee: {
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(-50%)' },
+        },
+        pulse2: {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.3' },
+        },
+        scrollDot: {
+          '0%, 100%': { transform: 'translateY(0)', opacity: '1' },
+          '50%': { transform: 'translateY(8px)', opacity: '0.3' },
+        },
+      },
+    },
+  },
+  plugins: [],
+}

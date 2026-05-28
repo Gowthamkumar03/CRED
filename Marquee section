@@ -1,0 +1,78 @@
+const items = [
+  'Credit Card Bills',
+  'CRED Coins Rewards',
+  'Credit Score Tracking',
+  'UPI Payments',
+  'Bank-Grade Security',
+  'Smart Statements',
+  'Exclusive Offers',
+  'Members Only Club',
+]
+
+export default function Marquee() {
+  const doubled = [...items, ...items]
+
+  return (
+    <div
+      style
+        borderTop: '1px solid #1f1f1f',
+        borderBottom: '1px solid #1f1f1f',
+        overflow: 'hidden',
+        padding: '1.5rem 0',
+        background: '#0e0e0e',
+        width: '100%',
+      }}
+    >
+      <div
+        style
+          display: 'flex',
+          width: 'max-content',
+          gap: '3rem',
+          whiteSpace: 'nowrap',
+          animation: 'marquee 20s linear infinite',
+        }}
+      >
+        {doubled.map((item, i) => (
+          <div
+            key={i}
+            style
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.75rem',
+              color: '#6b6560',
+              fontSize: '0.8rem',
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase',
+              fontWeight: 500,
+              flexShrink: 0,
+            }}
+          >
+            <span
+              style
+                width: '4px',
+                height: '4px',
+                background: '#c9a96e',
+                borderRadius: '50%',
+                display: 'inline-block',
+              }}
+            />
+
+            {item}
+          </div>
+        ))}
+      </div>
+
+      <style>
+          @keyframes marquee {
+            0% {
+              transform: translateX(0);
+            }
+
+            100% {
+              transform: translateX(-50%);
+            }
+          }
+      </style>
+    </div>
+  )
+}

@@ -1,0 +1,213 @@
+import { useState } from 'react'
+import { useScrollReveal } from '../hooks/useScrollReveal'
+import SectionLabel from '../components/SectionLabel'
+
+export default function NeoPop() {
+  const ref = useScrollReveal()
+
+  return (
+    <div
+      style
+        borderTop: '1px solid #1f1f1f',
+        background: '#0e0e0e',
+      }}
+    >
+      <section
+        id="neopop"
+        ref={ref}
+        style
+          padding: '8rem 4rem',
+          maxWidth: '1400px',
+          margin: '0 auto',
+        }}
+      >
+        <SectionLabel>NeoPOP Design</SectionLabel>
+
+        <div
+          style
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gap: '5rem',
+            alignItems: 'center',
+            marginTop: '3rem',
+          }}
+        >
+          <div>
+            <h2
+              style
+                fontFamily: 'Syne, sans-serif',
+                fontSize: 'clamp(2rem, 4vw, 3.5rem)',
+                fontWeight: 800,
+                lineHeight: 1.1,
+                letterSpacing: '-0.02em',
+                color: '#f5f0e8',
+              }}
+            >
+              bold,
+              <br />
+              <span style color: '#6b6560' }}>
+                dimensional
+              </span>
+              <br />
+              experience
+            </h2>
+
+            <div
+              style
+                width: '40px',
+                height: '1px',
+                background: '#c9a96e',
+                margin: '2rem 0',
+              }}
+            />
+
+            <p
+              style
+                color: '#6b6560',
+                maxWidth: '400px',
+                lineHeight: 1.8,
+                fontWeight: 300,
+                fontSize: '0.95rem',
+              }}
+            >
+              CRED's NeoPOP design language brings depth,
+              personality, and premium tactile feel to every
+              interaction.
+            </p>
+
+            <div
+              style
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '1rem',
+                marginTop: '2.5rem',
+              }}
+            >
+              <NeoBtn variant="gold">
+                Pay Bills Now
+              </NeoBtn>
+
+              <NeoBtn variant="outline">
+                Explore Offers
+              </NeoBtn>
+            </div>
+          </div>
+
+          <div
+            style
+              display: 'grid',
+              gridTemplateColumns: '1fr 1fr',
+              gap: '1.5rem',
+            }}
+          >
+            <NeoCard
+              style
+                gridColumn: '1 / -1',
+              }}
+            >
+              <div
+                style
+                  fontSize: '0.7rem',
+                  color: '#6b6560',
+                }}
+              >
+                Total Savings This Year
+              </div>
+
+              <div
+                style
+                  fontFamily: 'Syne, sans-serif',
+                  fontSize: '2.5rem',
+                  fontWeight: 800,
+                  color: '#c9a96e',
+                }}
+              >
+                ₹ 42,800
+              </div>
+            </NeoCard>
+
+            <NeoCard>
+              <div
+                style
+                  fontFamily: 'Syne, sans-serif',
+                  fontSize: '2.5rem',
+                  fontWeight: 800,
+                  color: '#c9a96e',
+                }}
+              >
+                798
+              </div>
+
+              <div
+                style
+                  fontSize: '0.8rem',
+                  color: '#6b6560',
+                }}
+              >
+                Credit Score
+              </div>
+            </NeoCard>
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}
+
+function NeoCard({ children, style = {} }) {
+  return (
+    <div
+      style
+        padding: '2rem',
+        border: '1px solid #1f1f1f',
+        background: '#141414',
+        ...style,
+      }}
+    >
+      {children}
+    </div>
+  )
+}
+
+function NeoBtn({ children, variant }) {
+  const isGold = variant === 'gold'
+
+  const [active, setActive] = useState(false)
+  const [hovered, setHovered] = useState(false)
+
+  const transform = active
+    ? 'translate(2px, 2px)'
+    : hovered
+    ? 'translate(-2px, -2px)'
+    : 'translate(0, 0)'
+
+  return (
+    <button
+      onMouseEnter={ => setHovered(true)}
+      onMouseLeave={ => {
+        setHovered(false)
+        setActive(false)
+      }}
+      onMouseDown={() => setActive(true)}
+      onMouseUp={() => setActive(false)}
+      style={{
+        background: isGold ? '#c9a96e' : 'transparent',
+        color: isGold ? '#080808' : '#f5f0e8',
+        border: isGold
+          ? 'none'
+          : '1px solid #1f1f1f',
+        transform,
+        transition: 'all 0.15s',
+        padding: '1rem 2rem',
+        fontFamily: 'Syne, sans-serif',
+        fontWeight: 700,
+        fontSize: '0.9rem',
+        letterSpacing: '0.06em',
+        textTransform: 'uppercase',
+        cursor: 'pointer',
+      }}
+    >
+      {children}
+    </button>
+  )
+}

@@ -1,0 +1,250 @@
+import { motion } from 'framer-motion'
+import { useRef } from 'react'
+import SectionLabel from '../components/SectionLabel'
+
+const secCards = [
+  {
+    icon: '🔐',
+    title: '256-bit Encryption',
+    desc: 'Bank-grade AES-256 encryption on all your data and transactions.',
+  },
+  {
+    icon: '🛡️',
+    title: 'Fraud Protection',
+    desc: 'Real-time fraud detection powered by ML models monitoring every payment.',
+  },
+  {
+    icon: '🔒',
+    title: 'Data Privacy',
+    desc: 'Your financial data is never sold or shared with third parties. Ever.',
+  },
+  {
+    icon: '✅',
+    title: 'RBI Compliant',
+    desc: 'Fully compliant with RBI regulations and PCI DSS certified infrastructure.',
+  },
+]
+
+export default function Security() {
+  const ref = useRef(null)
+
+  return (
+    <section
+      id="security"
+      ref={ref}
+      style
+        borderTop: '1px solid #1f1f1f',
+        padding: '8rem 4rem',
+        maxWidth: '1400px',
+        margin: '0 auto',
+      }}
+    >
+      <SectionLabel>Security First</SectionLabel>
+
+      <div
+        style
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+          gap: '6rem',
+          alignItems: 'center',
+          marginTop: '3rem',
+        }}
+      >
+        {/* Left Side */}
+        <div>
+          <h2
+            style
+              fontFamily: 'Syne, sans-serif',
+              fontSize: 'clamp(2rem, 4vw, 3.5rem)',
+              fontWeight: 800,
+              lineHeight: 1.1,
+              letterSpacing: '-0.02em',
+              color: '#f5f0e8',
+            }}
+          >
+            your data,
+            <br />
+            <span style color: '#6b6560' }}>protected</span>
+            <br />
+            always.
+          </h2>
+
+          <div
+            style
+              width: '40px',
+              height: '1px',
+              background: '#c9a96e',
+              margin: '2rem 0',
+            }}
+          />
+
+          <p
+            style
+              color: '#6b6560',
+              lineHeight: 1.8,
+              fontWeight: 300,
+              fontSize: '0.95rem',
+              marginBottom: '3rem',
+            }}
+          >
+            We take security seriously. Every transaction is encrypted,
+            monitored, and protected with bank-grade infrastructure.
+          </p>
+
+          <div
+            style
+              display: 'grid',
+              gridTemplateColumns: '1fr 1fr',
+              gap: '1.5rem',
+            }}
+          >
+            {secCards.map((card) => (
+              <motion.div
+                key={card.title}
+                whileHover={{
+                  borderColor: '#7a5f3a',
+                  y: -2,
+                }}
+                transition={{ duration: 0.3 }}
+                style
+                  background: '#0e0e0e',
+                  border: '1px solid #1f1f1f',
+                  padding: '1.8rem',
+                  position: 'relative',
+                  overflow: 'hidden',
+                  cursor: 'pointer',
+                }}
+              >
+                <motion.div
+                  animate={{ opacity: [1, 0.3, 1] }}
+                  transition={{
+                    duration: 2,
+                    repeat: Infinity,
+                  }}
+                  style
+                    position: 'absolute',
+                    top: '1rem',
+                    right: '1rem',
+                    width: '8px',
+                    height: '8px',
+                    borderRadius: '50%',
+                    background: '#c9a96e',
+                  }}
+                />
+
+                <div
+                  style
+                    fontSize: '1.8rem',
+                    marginBottom: '1rem',
+                  }}
+                >
+                  {card.icon}
+                </div>
+
+                <h4
+                  style
+                    fontFamily: 'Syne, sans-serif',
+                    fontSize: '0.9rem',
+                    fontWeight: 700,
+                    color: '#f5f0e8',
+                    marginBottom: '0.5rem',
+                  }}
+                >
+                  {card.title}
+                </h4>
+
+                <p
+                  style
+                    fontSize: '0.8rem',
+                    color: '#6b6560',
+                    lineHeight: 1.7,
+                    fontWeight: 300,
+                  }}
+                >
+                  {card.desc}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* Right Side */}
+        <div
+          style
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            minHeight: '400px',
+            position: 'relative',
+          }}
+        >
+          <div
+            style
+              position: 'relative',
+              width: '200px',
+              height: '200px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <motion.div
+              animate={{ rotate: 360 }}
+              transition={{
+                duration: 20,
+                repeat: Infinity,
+                ease: 'linear',
+              }}
+              style
+                position: 'absolute',
+                width: '100%',
+                height: '100%',
+                border: '1px solid rgba(201,169,110,0.15)',
+                borderRadius: '50%',
+              }}
+            />
+
+            <motion.div
+              animate={{ rotate: -360 }}
+              transition={{
+                duration: 25,
+                repeat: Infinity,
+                ease: 'linear',
+              }}
+              style
+                position: 'absolute',
+                width: '75%',
+                height: '75%',
+                border: '1px solid rgba(201,169,110,0.1)',
+                borderRadius: '50%',
+              }}
+            />
+
+            <motion.div
+              animate={{ opacity: [1, 0.6, 1] }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+              }}
+              style
+                width: '80px',
+                height: '80px',
+                background:
+                  'linear-gradient(135deg, rgba(201,169,110,0.15), rgba(201,169,110,0.05))',
+                border: '1px solid rgba(201,169,110,0.3)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: '2rem',
+                borderRadius: '50%',
+                zIndex: 1,
+              }}
+            >
+              🔐
+            </motion.div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

@@ -1,0 +1,106 @@
+import { useState, useEffect } from 'react'
+import { motion } from 'framer-motion'
+
+export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 50)
+    window.addEventListener('scroll', onScroll)
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  const links = ['About', 'Features', 'Members', 'Security']
+
+  return (
+    <motion.nav
+      initial={{ y: -80, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.7, ease: 'easeOut' }}
+      style
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 100,
+        padding: scrolled ? '1rem 4rem' : '1.5rem 4rem',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        transition: 'all 0.4s',
+        background: scrolled ? 'rgba(8,8,8,0.92)' : 'transparent',
+        backdropFilter: scrolled ? 'blur(20px)' : 'none',
+        borderBottom: scrolled ? '1px solid #1f1f1f' : '1px solid transparent',
+      }}
+    >
+      {/* Logo */}
+      <a
+        href="#"
+        style
+          fontFamily: 'Syne, sans-serif',
+          fontSize: '1.6rem',
+          fontWeight: 800,
+          color: '#f5f0e8',
+          textDecoration: 'none',
+          letterSpacing: '-0.02em',
+          cursor: 'pointer',
+        }}
+      >
+        CR<span style color: '#c9a96e' }}>E</span>D
+      </a>
+
+      {/* Desktop links */}
+      <ul
+        style
+          display: 'flex',
+          gap: '2.5rem',
+          listStyle: 'none',
+        }}
+        className="hidden md:flex"
+      >
+        {links.map((link) => (
+          <motion.li key={link} whileHover={{ scale: 1.05 }}>
+            <a
+              href={`#${link.toLowerCase()}`}
+              style
+                color: '#6b6560',
+                textDecoration: 'none',
+                fontSize: '0.875rem',
+                fontWeight: 400,
+                letterSpacing: '0.02em',
+                transition: 'color 0.3s',
+                cursor: 'pointer',
+              }}
+            >
+              {link}
+            </a>
+          </motion.li>
+        ))}
+      </ul>
+
+      <NavCTA>Download App</NavCTA>
+    </motion.nav>
+  )
+}
+
+function NavCTA({ children }) {
+  return (
+    <motion.button
+      whileHover={{ backgroundColor: '#c9a96e', color: '#080808' }}
+      transition={{ duration: 0.3 }}
+      style
+        background: 'transparent',
+        border: '1px solid #7a5f3a',
+        color: '#c9a96e',
+        padding: '0.6rem 1.5rem',
+        fontFamily: 'DM Sans, sans-serif',
+        fontSize: '0.875rem',
+        fontWeight: 500,
+        letterSpacing: '0.04em',
+        cursor: 'pointer',
+      }}
+    >
+      {children}
+    </motion.button>
+  )
+}
